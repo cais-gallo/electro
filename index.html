@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mor...Yaz 💝 </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary-color: #e00000;
+    --heart-color: #ff4d6d;
+    --background-dark: #0a0a1a;
+    --background-light: #fef7f9;
+    --glow-color: rgba(255, 77, 109, 0.7);
+    --text-color: #333;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--background-dark) 0%, #1a1a2e 50%, #16213e 100%);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Efecto de partículas de fondo */
+  #particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    padding: 20px;
+    max-width: 1000px;
+    width: 95%;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: white;
+    text-shadow: 0 0 10px var(--glow-color);
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ffb3c1;
+    font-weight: 300;
+  }
+
+  .heartbeat-container {
+    position: relative;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 900px;
+    background: rgba(10, 10, 26, 0.7);
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(255, 77, 109, 0.1);
+    border: 1px solid rgba(255, 77, 109, 0.2);
+    backdrop-filter: blur(5px);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.5));
+  }
+
+  /* Línea del electrocardiograma principal */
+  #line {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: dash 4s linear infinite;
+    filter: url(#glow);
+  }
+
+  /* Línea de fondo del electrocardiograma */
+  #line-back {
+    fill: none;
+    stroke: rgba(255, 77, 109, 0.15);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Corazón principal */
+  #heart {
+    fill: var(--heart-color);
+    stroke: #ffb3c1;
+    stroke-width: 2;
+    transform-origin: center;
+    opacity: 0;
+    animation: heartBeat 4s linear infinite;
+    filter: url(#glow);
+  }
+
+  /* Corazones pequeños alrededor */
+  .small-heart {
+    fill: var(--heart-color);
+    opacity: 0;
+    transform-origin: center;
+  }
+
+  /* Animación de corazones pequeños */
+  .small-heart:nth-child(1) {
+    animation: floatHeart 6s linear infinite 0.5s;
+  }
+  .small-heart:nth-child(2) {
+    animation: floatHeart 7s linear infinite 1s;
+  }
+  .small-heart:nth-child(3) {
+    animation: floatHeart 5s linear infinite 1.5s;
+  }
+  .small-heart:nth-child(4) {
+    animation: floatHeart 6.5s linear infinite 2s;
+  }
+
+  /* Puntos de conexión en el electrocardiograma */
+  .connection-point {
+    fill: white;
+    stroke: var(--heart-color);
+    stroke-width: 2;
+    opacity: 0;
+    animation: blink 2s infinite;
+  }
+
+  /* Animación de la línea del ECG */
+  @keyframes dash {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    80% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Animación del corazón */
+  @keyframes heartBeat {
+    0% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    75% {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+    80% {
+      transform: scale(1);
+    }
+    85% {
+      transform: scale(1.2);
+    }
+    90%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Animación de corazones flotantes */
+  @keyframes floatHeart {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0);
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(-10px) scale(0.8);
+    }
+    90% {
+      opacity: 1;
+      transform: translateY(-80px) scale(0.8);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100px) scale(0);
+    }
+  }
+
+  /* Animación de parpadeo */
+  @keyframes blink {
+    0%, 100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Animación de latido del texto */
+  @keyframes textBeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Controles */
+  .controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: rgba(255, 77, 109, 0.2);
+    border: 1px solid rgba(255, 77, 109, 0.5);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button:hover {
+    background: rgba(255, 77, 109, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  /* Mensaje romántico */
+  .message {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(255, 77, 109, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid var(--heart-color);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+    animation: textBeat 2s infinite;
+  }
+
+  .message p {
+    margin: 5px 0;
+  }
+
+  .signature {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #ffb3c1;
+    text-align: right;
+    padding-right: 20px;
+  }
+
+  /* Efecto de pulso en el contenedor */
+  .heartbeat-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 15px;
+    box-shadow: 0 0 20px 5px rgba(255, 77, 109, 0);
+    animation: pulse 4s infinite;
+    z-index: -1;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px 5px rgba(255, 77, 109, 0);
+    }
+    50% {
+      box-shadow: 0 0 20px 5px rgba(255, 77, 109, 0.3);
+    }
+  }
+
+  /* Responsividad */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    .subtitle {
+      font-size: 1rem;
+    }
+    
+    .heartbeat-container {
+      padding: 20px 10px;
+    }
+    
+    .controls {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    button {
+      width: 80%;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <!-- Partículas de fondo -->
+  <div id="particles"></div>
+
+  <div class="container">
+    <h1><i class="fas fa-heart"></i> Yaz.. mi amor hermosa... <i class="fas fa-heart"></i></h1>
+    <p class="subtitle">Cada latido de mi corazón lleva tu nombre</p>
+    
+    <div class="heartbeat-container">
+      <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Efecto de brillo -->
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Electrocardiograma de fondo -->
+        <path id="line-back" pathLength="1"
+          d="
+          M10 100 L80 100
+          L90 80 L100 120 L110 100
+          L160 80 L180 100
+          L180 100 L200 80
+          L180 100 L180 120
+          L220 100
+          L240 120 L260 80 L280 120
+          L250 105 L270 105
+          L310 100
+          L330 80 L380 80
+          L330 120 L380 120
+          L420 100
+          L430 80 L440 120 L450 100
+          L510 100
+          "
+        />
+
+        <!-- Electrocardiograma-->
+        <path id="line" pathLength="1"
+          d="
+          M10 100 L80 100
+          L90 80 L100 120 L110 100
+          L160 80 L180 100
+          L180 100 L200 80
+          L180 100 L180 120
+          L220 100
+          L240 120 L260 80 L280 120
+          L250 105 L270 105
+          L310 100
+          L330 80 L380 80
+          L330 120 L380 120
+          L420 100
+          L430 80 L440 120 L450 100
+          L510 100
+          "
+        />
+
+        <!-- Puntos de conexión -->
+        <circle class="connection-point" cx="180" cy="100" r="4" />
+        <circle class="connection-point" cx="220" cy="100" r="4" />
+        <circle class="connection-point" cx="310" cy="100" r="4" />
+        <circle class="connection-point" cx="420" cy="100" r="4" />
+
+        <!-- Corazón principal -->
+        <path id="heart"
+          d="
+          M460 92
+          C460 80 475 80 475 92
+          C475 80 490 80 490 92
+          C490 110 475 118 475 122
+          C475 118 460 110 460 92 Z
+          "
+        />
+
+        <!-- Corazones pequeños flotantes -->
+        <path class="small-heart" d="M30 150 C30 142 40 142 40 150 C40 142 50 142 50 150 C50 158 40 164 40 168 C40 164 30 158 30 150 Z" />
+        <path class="small-heart" d="M120 150 C120 142 130 142 130 150 C130 142 140 142 140 150 C140 158 130 164 130 168 C130 164 120 158 120 150 Z" />
+        <path class="small-heart" d="M350 150 C350 142 360 142 360 150 C360 142 370 142 370 150 C370 158 360 164 360 168 C360 164 350 158 350 150 Z" />
+        <path class="small-heart" d="M480 150 C480 142 490 142 490 150 C490 142 500 142 500 150 C500 158 490 164 490 168 C490 164 480 158 480 150 Z" />
+      </svg>
+    </div>
+
+	<div class="message">
+		
+		<p>Mi corazón siempre ha sabido latir solo,</p>
+		<p>Y yo prisa... no tengo..</p>
+		<p>pero desde que llegaste tú,</p>
+		<p>aprendió a acelerarse, a calmarse</p>
+		<p>y a sentirse en casa.</p>
+		<div class="signature">Moor, contigo todo vale la pena</div>
+			
+	</div>
+
+
+    <div class="controls">
+    
+    </div>
+  </div>
+
+  <script>
+    // Crear partículas de fondo
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 50;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.style.position = 'absolute';
+      particle.style.width = Math.random() * 5 + 2 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.background = 'rgba(255, 77, 109, 0.5)';
+      particle.style.borderRadius = '50%';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.boxShadow = '0 0 10px rgba(255, 77, 109, 0.8)';
+      
+      // Animación de partículas
+      particle.animate([
+        { transform: 'translateY(0px)', opacity: 0 },
+        { transform: `translateY(${Math.random() * 100 - 50}px)`, opacity: 0.7 },
+        { transform: `translateY(${Math.random() * 100 - 50}px)`, opacity: 0 }
+      ], {
+        duration: Math.random() * 5000 + 3000,
+        iterations: Infinity,
+        delay: Math.random() * 2000
+      });
+      
+      particlesContainer.appendChild(particle);
+    }
+
+    // Controles interactivos
+    const line = document.getElementById('line');
+    const heart = document.getElementById('heart');
+    const smallHearts = document.querySelectorAll('.small-heart');
+    let animationDuration = 4;
+    let isPaused = false;
+    let originalTiming = {};
+
+    // Guardar los tiempos de animación originales
+    document.styleSheets[0].cssRules.forEach(rule => {
+      if (rule.name === 'dash') {
+        originalTiming.dash = rule.cssText;
+      }
+      if (rule.name === 'heartBeat') {
+        originalTiming.heartBeat = rule.cssText;
+      }
+    });
+
+    // Función para actualizar animaciones
+    function updateAnimations() {
+      if (isPaused) return;
+      
+      // Actualizar animación de la línea
+      line.style.animation = `dash ${animationDuration}s linear infinite`;
+      
+      // Actualizar animación del corazón
+      heart.style.animation = `heartBeat ${animationDuration}s linear infinite`;
+      
+      // Actualizar animación de corazones pequeños
+      smallHearts.forEach((heart, index) => {
+        const durations = [6, 7, 5, 6.5];
+        heart.style.animation = `floatHeart ${durations[index] * (4/animationDuration)}s linear infinite ${index * 0.5 + 0.5}s`;
+      });
+    }
+
+    // Botón para acelerar
+    document.getElementById('speedUp').addEventListener('click', () => {
+      if (animationDuration > 1) {
+        animationDuration -= 0.5;
+        updateAnimations();
+      }
+    });
+
+
+    // Botón para cambiar tema
+    const themes = [
+      { name: 'Oscuro', bg: 'linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%)', color: '#ff4d6d' },
+      { name: 'Romántico', bg: 'linear-gradient(135deg, #2c003e 0%, #4a1e5a 50%, #7b3b8c 100%)', color: '#ff9ebb' },
+      { name: 'Clásico', bg: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%)', color: '#e00000' },
+      { name: 'Aurora', bg: 'linear-gradient(135deg, #001220 0%, #0a1a2a 50%, #1a2b3a 100%)', color: '#00e0ff' }
+    ];
+    
+    let currentTheme = 0;
+    
+    document.getElementById('theme').addEventListener('click', () => {
+      currentTheme = (currentTheme + 1) % themes.length;
+      const theme = themes[currentTheme];
+      
+      document.documentElement.style.setProperty('--primary-color', theme.color);
+      document.documentElement.style.setProperty('--heart-color', theme.color);
+      document.documentElement.style.setProperty('--glow-color', theme.color + 'b3');
+      document.body.style.background = theme.bg;
+      
+      // Actualizar partículas
+      document.querySelectorAll('#particles div').forEach(particle => {
+        particle.style.background = theme.color + '80';
+        particle.style.boxShadow = `0 0 10px ${theme.color}`;
+      });
+    });
+
+    // Inicializar animaciones
+    updateAnimations();
+    
+    // Efecto de escritura en el título
+    const title = document.querySelector('h1');
+    const originalTitle = title.innerHTML;
+    title.innerHTML = '';
+    
+    let i = 0;
+    const typeWriter = () => {
+      if (i < originalTitle.length) {
+        title.innerHTML += originalTitle.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    };
+    
+    // Iniciar efecto de escritura después de un breve retraso
+    setTimeout(typeWriter, 500);
+  </script>
+</body>
+</html>
